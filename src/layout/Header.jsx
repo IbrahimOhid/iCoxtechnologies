@@ -76,7 +76,7 @@ const Header = () => {
                               `block rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
                                 isActive
                                   ? "bg-lime-400 font-semibold text-emerald-950"
-                                  : "text-slate-700 hover:bg-lime-100 hover:text-emerald-950"
+                                  : "text-white hover:bg-lime-100 hover:text-emerald-950"
                               }`
                             }
                           >
@@ -93,7 +93,7 @@ const Header = () => {
                         `flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400 ${
                           isActive
                             ? "bg-gradient-to-r from-green-400 to-lime-400 text-emerald-950 shadow-md shadow-lime-400/30"
-                            : "text-white/85 hover:bg-white/15 hover:text-white"
+                            : "text-white hover:bg-white/15 hover:text-white"
                         }`
                       }
                     >
@@ -181,7 +181,7 @@ const Header = () => {
                         className={`flex w-full items-center justify-between rounded-2xl px-3 py-3 text-base font-semibold transition ${
                           open
                             ? "bg-lime-50 text-emerald-950"
-                            : "text-slate-700 hover:bg-lime-50 hover:text-emerald-900"
+                            : "text-white hover:bg-lime-50 hover:text-emerald-900"
                         }`}
                       >
                         <span className="flex items-center gap-3">
@@ -201,7 +201,7 @@ const Header = () => {
                           className={`h-5 w-5 transition-transform duration-300 ${
                             open
                               ? "rotate-180 text-emerald-700"
-                              : "text-slate-400"
+                              : "text-white"
                           }`}
                         />
                       </button>
