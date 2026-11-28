@@ -15,7 +15,7 @@ import {
 import Heading from "../Heading/Heading";
 import { projectsData } from "../../data/projectsData";
 import { navbarData } from "../../data/navbar";
-import GrowBrand from "../GrowBrand/GrowBrand";
+
 
 /* ── Icons ─────────────────────────────────────────────── */
 const categoryIcons = {
@@ -279,9 +279,9 @@ const OurQualityWork = () => {
 
         {/* CTA */}
       </section>
-      <div className="mt-14 sm:mt-16 lg:mt-20">
+      {/* <div className="mt-14 sm:mt-16 lg:mt-20">
         <GrowBrand />
-      </div>
+      </div> */}
     </div>
   );
 };

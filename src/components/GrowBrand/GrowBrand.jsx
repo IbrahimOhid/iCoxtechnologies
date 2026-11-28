@@ -1,6 +1,9 @@
 import Button from "../../components/Button/Button";
 import AllWorkButton from "../Button/AllWorkButton";
 
+import WhatsAppButton from "../Button/WhatsAppButton";
+import EmailButton from "../Button/EmailButton";
+
 const GrowBrand = () => {
   return (
     <div>
@@ -37,19 +40,15 @@ const GrowBrand = () => {
         </div>
 
         <div className="mx-auto max-w-2xl">
-          <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
-            Ready to{" "}
-            <span className="bg-gradient-to-r from-green-400 via-lime-300 to-lime-400 bg-clip-text text-transparent">
-              grow your brand?
-            </span>
-          </h3>
-          <p className="mt-4 text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
-            Partner with our agency to design, build and scale digital products
-            that deliver real business results.
+          <h2 className="text-2xl font-bold tracking-tight text-lime-400 sm:text-3xl md:text-4xl">
+            Ready to grow your brand?
+          </h2>
+          <p className="mt-3 text-base text-white/80 sm:text-lg">
+            Start a conversation with us today.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-            <Button value={"Start a Project"} phone={"01317878615"} />
-            <AllWorkButton value={"View Our Work"} />
+            <WhatsAppButton href="https://wa.me/8801317878615" />
+            <EmailButton href="mailto:icoxtechnologies@gmail.com" />
           </div>
         </div>
       </div>

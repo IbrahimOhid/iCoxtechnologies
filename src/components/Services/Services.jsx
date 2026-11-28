@@ -1,7 +1,6 @@
 import { FaCheck } from "react-icons/fa";
 import { servicesData } from "../../data/serviceData";
 import Heading from "../Heading/Heading";
-import GrowBrand from "../GrowBrand/GrowBrand";
 import ClickMore from "../Button/ClickMore";
 
 const Services = () => {
@@ -47,7 +46,7 @@ const Services = () => {
                 />
 
                 {/* Icon */}
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-green-500 to-lime-400 text-white shadow-sm transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105 motion-reduce:transition-none">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-green-500 to-lime-400 text-emerald-950 group-hover:text-white shadow-sm transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105 motion-reduce:transition-none">
                   <Icon className="h-8 w-8" />
                 </div>
 
@@ -95,7 +94,7 @@ const Services = () => {
 
                 {/* CTA */}
                 <div className="pt-8">
-                  <ClickMore value="Click Here" path={service.path} />
+                  <ClickMore value="Read More" path={service.path} />
                 </div>
               </article>
             );

@@ -37,7 +37,7 @@ const Header = () => {
               <img
                 src={Logo}
                 alt="Company logo"
-                className="h-24 w-auto -ml-5 sm:h-24 lg:h-44 object-contain select-none"
+                className="h-32 w-auto -ml-5 sm:h-32 lg:h-44 object-contain select-none"
               />
             </NavLink>
 
@@ -113,7 +113,7 @@ const Header = () => {
             {/*  RIGHT SIDE (WhatsApp + mobile toggle)  */}
             <div className="flex items-center gap-3">
               <div className="hidden items-center justify-end md:flex">
-                <WhatsAppButton />
+                <WhatsAppButton href="https://wa.me/8801317878615" />
               </div>
 
               {/*  MOBILE MENU TOGGLE  */}
@@ -274,7 +274,7 @@ const Header = () => {
 
             {/* CTA at bottom */}
             <div className="mt-8  rounded-2xl border border-lime-200 bg-lime-50 p-4">
-              <WhatsAppButton />
+              <WhatsAppButton href="https://wa.me/8801317878615" />
             </div>
           </div>
         </div>

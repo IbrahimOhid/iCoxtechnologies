@@ -21,8 +21,10 @@ import {
   FaYoutube,
   FaLinkedinIn,
 } from "react-icons/fa6";
+import GrowBrand from "../../components/GrowBrand/GrowBrand";
+import OurClient from "../../components/OurClient/OurClient";
 
-/* ── Content (from the iCox Social Media Management package PDF) ── */
+/*    Content (from the iCox Social Media Management package PDF)    */
 const meta = [
   { label: "Duration", value: "3 months recommended", icon: FaCalendarAlt },
   { label: "Platform", value: "Facebook included", icon: FaFacebookF },
@@ -118,7 +120,7 @@ const months = [
 
 const otherPlatforms = [FaInstagram, FaTiktok, FaYoutube, FaLinkedinIn];
 
-/* ── Small shared pieces ───────────────────────────────── */
+/*    Small shared pieces  */
 const SectionTitle = ({ children }) => (
   <div>
     <h2 className="text-2xl font-bold tracking-tight text-emerald-950 sm:text-3xl">
@@ -134,10 +136,26 @@ const CheckBadge = () => (
   </span>
 );
 
+const Rings = ({ className = "" }) => (
+  <div
+    aria-hidden="true"
+    className={`pointer-events-none absolute ${className}`}
+  >
+    {[0, 1, 2].map((i) => (
+      <span
+        key={i}
+        className="pa-ring absolute inset-0 rounded-full border border-lime-400/30"
+        style={{ animationDelay: `${i * 1.6}s` }}
+      />
+    ))}
+    <span className="absolute inset-[30%] rounded-full border border-lime-400/20" />
+  </div>
+);
+
 const SocialMediaManagement = ({ price = "[Price]", onClose }) => {
   const terms = [
     "Recommended duration: 3 months, billed monthly",
-    `Monthly fee: ${price} BDT per month`,
+    // `Monthly fee: ${price} BDT per month`,
     "Ad budget is paid directly to Meta and is separate from our service fee",
     "Deliverables are fixed for each month, as listed above",
     "Additional posts, videos, platforms or campaigns are available as add-ons",
@@ -147,17 +165,17 @@ const SocialMediaManagement = ({ price = "[Price]", onClose }) => {
     <div className="relative isolate w-full overflow-hidden bg-white text-emerald-950">
       {/* Light animations (disabled for reduced-motion users) */}
       <style>{`
-        @keyframes smm-fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-        @keyframes smm-drift   { from { transform: translate(0, 0) scale(1); } to { transform: translate(30px, -20px) scale(1.12); } }
-        @keyframes smm-shine   { from { transform: translateX(0) skewX(-12deg); } to { transform: translateX(520%) skewX(-12deg); } }
-        .smm-fade-up { animation: smm-fade-up 0.8s ease-out backwards; }
-        .smm-drift   { animation: smm-drift 9s ease-in-out infinite alternate; }
-        .smm-shine   { animation: smm-shine 4.5s ease-in-out infinite; }
-        @media (prefers-reduced-motion: reduce) { .smm-fade-up, .smm-drift, .smm-shine { animation: none; } }
+        @keyframes pa-fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+        @keyframes pa-drift   { from { transform: translate(0, 0) scale(1); } to { transform: translate(30px, -20px) scale(1.12); } }
+        @keyframes pa-ring    { from { transform: scale(0.4); opacity: 0.8; } to { transform: scale(1); opacity: 0; } }
+        .pa-fade-up { animation: pa-fade-up 0.8s ease-out backwards; }
+        .pa-drift   { animation: pa-drift 9s ease-in-out infinite alternate; }
+        .pa-ring    { animation: pa-ring 4.8s ease-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .pa-fade-up, .pa-drift, .pa-ring { animation: none; } }
       `}</style>
 
-      {/* ───────────── COVER ───────────── */}
-      <header className="relative isolate overflow-hidden bg-emerald-950">
+      {/* COVER */}
+      <header className="relative container-section isolate overflow-hidden bg-emerald-950">
         <div aria-hidden="true" className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:48px_48px] [-webkit-mask-image:radial-gradient(ellipse_at_top_right,black,transparent_75%)] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_75%)]" />
           <div className="smm-drift absolute -right-24 -top-24 h-96 w-96 rounded-full bg-lime-400/20 blur-3xl" />
@@ -165,9 +183,8 @@ const SocialMediaManagement = ({ price = "[Price]", onClose }) => {
             className="smm-drift absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-green-400/20 blur-3xl"
             style={{ animationDelay: "-4s" }}
           />
-          <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-green-500 via-lime-400 to-green-500" />
         </div>
-
+        <Rings className="-right-40 top-1/2 -z-10 h-[32rem] w-[32rem] -translate-y-1/2" />
         {onClose && (
           <button
             type="button"
@@ -179,11 +196,7 @@ const SocialMediaManagement = ({ price = "[Price]", onClose }) => {
           </button>
         )}
 
-        <div className="mx-auto flex min-h-[28rem] max-w-6xl flex-col justify-between gap-16 px-4 pb-10 pt-8 sm:min-h-[34rem] sm:px-6 sm:pt-10 lg:px-8">
-          <p className="text-lg font-bold text-white sm:text-xl">
-            iCox <span className="text-lime-400">Technologies</span>
-          </p>
-
+        <div className="mx-auto flex  flex-col justify-between gap-16  pb-10 ">
           <div>
             <p
               className="smm-fade-up text-xs font-bold uppercase tracking-[0.3em] text-lime-400"
@@ -192,7 +205,7 @@ const SocialMediaManagement = ({ price = "[Price]", onClose }) => {
               Service Package
             </p>
             <h1
-              className="smm-fade-up mt-4 text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
+              className="smm-fade-up mt-4 text-4xl font-black leading-[1.3] tracking-normal text-white sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "0.15s" }}
             >
               Social Media
@@ -228,8 +241,8 @@ const SocialMediaManagement = ({ price = "[Price]", onClose }) => {
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl space-y-16 px-4 py-12 sm:space-y-20 sm:px-6 sm:py-16 lg:px-8">
-        {/* ───────────── WHAT'S INCLUDED ───────────── */}
+      <div className="mx-auto  container-section space-y-16 sm:space-y-20 ">
+        {/* WHAT'S INCLUDED */}
         <section>
           <SectionTitle>What&rsquo;s Included Every Month</SectionTitle>
 
@@ -237,7 +250,7 @@ const SocialMediaManagement = ({ price = "[Price]", onClose }) => {
             {stats.map(({ value, label, icon: Icon }) => (
               <div
                 key={label}
-                className="group relative overflow-hidden rounded-3xl bg-emerald-950 p-6 text-white shadow-[0_30px_60px_-30px_rgba(6,78,59,0.6)] ring-1 ring-lime-400/20 transition-all duration-500 hover:-translate-y-1.5 motion-reduce:transition-none sm:p-8"
+                className="group relative overflow-hidden rounded-3xl bg-emerald-950 p-6 text-white ring-1 ring-lime-400/20 transition-all duration-500 hover:-translate-y-1.5 motion-reduce:transition-none sm:p-8"
               >
                 <div
                   aria-hidden="true"
@@ -284,7 +297,7 @@ const SocialMediaManagement = ({ price = "[Price]", onClose }) => {
           </ul>
         </section>
 
-        {/* ───────────── PILLARS ───────────── */}
+        {/* PILLARS */}
         <section>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {pillars.map(({ title, icon: Icon, items }) => (
@@ -336,7 +349,7 @@ const SocialMediaManagement = ({ price = "[Price]", onClose }) => {
           </div>
         </section>
 
-        {/* ───────────── WHY 3 MONTHS ───────────── */}
+        {/* WHY 3 MONTHS */}
         <section>
           <SectionTitle>Why 3 Months?</SectionTitle>
           <p className="mt-6 max-w-3xl text-base leading-8 text-slate-700">
@@ -364,7 +377,7 @@ const SocialMediaManagement = ({ price = "[Price]", onClose }) => {
           </div>
         </section>
 
-        {/* ───────────── PLATFORMS ───────────── */}
+        {/* PLATFORMS */}
         <section>
           <SectionTitle>Platforms</SectionTitle>
 
@@ -410,7 +423,7 @@ const SocialMediaManagement = ({ price = "[Price]", onClose }) => {
           </div>
         </section>
 
-        {/* ───────────── PACKAGE TERMS ───────────── */}
+        {/* PACKAGE TERMS */}
         <section>
           <SectionTitle>Package Terms</SectionTitle>
 
@@ -426,7 +439,8 @@ const SocialMediaManagement = ({ price = "[Price]", onClose }) => {
             ))}
           </ul>
 
-          <div className="relative mt-8 flex flex-col gap-2 overflow-hidden rounded-2xl bg-lime-400 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          {/*  monthly fee  */}
+          {/* <div className="relative mt-8 flex flex-col gap-2 overflow-hidden rounded-2xl bg-lime-400 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <span
               aria-hidden="true"
               className="smm-shine absolute inset-y-0 -left-1/4 w-1/5 bg-white/30"
@@ -437,47 +451,12 @@ const SocialMediaManagement = ({ price = "[Price]", onClose }) => {
             <span className="relative text-3xl font-black tracking-tight text-emerald-950 sm:text-4xl">
               {price} BDT
             </span>
-          </div>
-        </section>
-
-        {/* ───────────── CTA ───────────── */}
-        <section className="relative isolate overflow-hidden rounded-3xl bg-emerald-950 p-8 text-center shadow-[0_30px_60px_-30px_rgba(6,78,59,0.6)] ring-1 ring-lime-400/20 sm:p-12">
-          <div aria-hidden="true" className="absolute inset-0 -z-10">
-            <div className="smm-drift absolute -left-20 -top-24 h-72 w-72 rounded-full bg-lime-400/25 blur-3xl" />
-            <div
-              className="smm-drift absolute -bottom-28 -right-16 h-80 w-80 rounded-full bg-green-400/25 blur-3xl"
-              style={{ animationDelay: "-4s" }}
-            />
-            <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-lime-400 to-transparent" />
-          </div>
-
-          <h2 className="text-2xl font-bold tracking-tight text-lime-400 sm:text-3xl md:text-4xl">
-            Ready to grow your brand?
-          </h2>
-          <p className="mt-3 text-base text-white/80 sm:text-lg">
-            Start a conversation with us today.
-          </p>
-
-          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-            <a
-              href="https://wa.me/8801317878615"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/cta inline-flex items-center justify-center gap-2.5 rounded-full bg-lime-400 px-6 py-3 text-sm font-bold text-emerald-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-lime-300 hover:shadow-lg hover:shadow-lime-400/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300 sm:text-base"
-            >
-              <FaWhatsapp className="text-xl" aria-hidden="true" />
-              WhatsApp: +880 1317-878615
-            </a>
-            <a
-              href="mailto:icoxtechnologies@gmail.com"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-bold text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-lime-400 hover:text-lime-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300 sm:text-base"
-            >
-              <FaEnvelope className="text-lg" aria-hidden="true" />
-              icoxtechnologies@gmail.com
-            </a>
-          </div>
+          </div> */}
         </section>
       </div>
+      {/* CTA */}
+      <GrowBrand />
+      <OurClient />
     </div>
   );
 };

@@ -3,6 +3,7 @@ import { FaChevronDown } from "react-icons/fa6";
 import Heading from "../../components/Heading/Heading";
 import { faqs } from "../../data/faqsData";
 import GrowBrand from "../../components/GrowBrand/GrowBrand";
+import OurClient from "../../components/OurClient/OurClient";
 
 
 
@@ -14,7 +15,8 @@ const FaqSection = () => {
   };
 
   return (
-    <section className="container-section">
+    <section>
+    <div className="container-section">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
         {/* Header */}
         <Heading
@@ -58,7 +60,10 @@ const FaqSection = () => {
           ))}
         </div>
       </div>
-      <GrowBrand />
+      
+    </div>
+    <GrowBrand />
+    <OurClient/>
     </section>
   );
 };

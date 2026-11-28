@@ -138,14 +138,16 @@ const ContactUs = () => {
                   </h3>
                   <a
                     href="mailto:icoxtechnologies@gmail.com"
-                    className="break-all text-base font-semibold text-white transition-colors hover:text-lime-300 sm:text-lg"
+                    target="_blank"
+                    className="break-all text-base font-semibold text-white transition-colors hover:text-lime-300 sm:text-lg cursor-pointer"
                   >
                     icoxtechnologies@gmail.com
                   </a>
                 </div>
                 <a
                   href="mailto:icoxtechnologies@gmail.com"
-                  className="group/cta inline-flex items-center gap-2 rounded-full bg-lime-400 px-4 py-2 text-xs font-bold uppercase tracking-wide text-emerald-950 transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300"
+                  target="_blank"
+                  className="group/cta inline-flex items-center gap-2 rounded-full bg-lime-400 px-4 py-2 text-xs font-bold uppercase tracking-wide text-emerald-950 transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300 cursor-pointer"
                 >
                   Send Your Mail
                   <HiOutlineArrowLongRight className={arrowClass} />

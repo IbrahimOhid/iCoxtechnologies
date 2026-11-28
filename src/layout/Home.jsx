@@ -6,6 +6,7 @@ import OurClient from '../components/OurClient/OurClient'
 import OurQualityWork from '../components/OurQualityWork/OurQualityWork'
 import ContactUs from '../page/ContactUs/ContactUs'
 import Footer from './Footer'
+import GrowBrand from '../components/GrowBrand/GrowBrand'
 
 
 const Home = () => {
@@ -15,6 +16,7 @@ const Home = () => {
       <OurClient />
       <Services />
       <OurQualityWork />
+      <GrowBrand/>
       <ContactUs />
     </div>
   );

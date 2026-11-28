@@ -8,7 +8,9 @@ import Root from "./layout/Root";
 import Work from "./page/Work/Work";
 import ContactUs from "./page/ContactUs/ContactUs";
 import FaqSection from "./page/Faq/FaqSection";
-import SocialMediaManagement from "./components/Services/SocialMediaManagement";
+import SocialMediaManagement from "./page/SocialMediaManagement/SocialMediaManagement";
+import VideoEditingProduction from "./page/VideoEditingProduction/VideoEditingProduction";
+import Paid_Advertising from "./page/Paid_Advertising/Paid_Advertising";
 
 const router = createBrowserRouter([
   {
@@ -32,12 +34,25 @@ const router = createBrowserRouter([
             path: "social-media-management",
             element: <SocialMediaManagement />,
           },
+          {
+            path: "video-editing-production",
+            element: <VideoEditingProduction />,
+          },
+          {
+            path: "paid-advertising",
+            element: <Paid_Advertising />,
+          },
         ],
       },
       {
         // Same page on a shorter URL: /social-media-management
         path: "social-media-management",
         element: <SocialMediaManagement />,
+      },
+      { path: "video-editing-production", element: <VideoEditingProduction /> },
+      {
+        path: "paid-advertising",
+        element: <Paid_Advertising />,
       },
       {
         path: "work",

@@ -1,44 +1,15 @@
 import { FaWhatsapp } from "react-icons/fa";
 
-const WhatsAppButton = () => {
+const WhatsAppButton = ({href}) => {
   return (
     <a
-      href="https://wa.me/8801317878615"
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp"
-      className="
-        group
-        inline-flex
-        items-center
-        justify-center
-        gap-2
-
-        rounded-xl
-        bg-[#25D366]
-
-        px-5
-        py-3
-
-        text-sm
-        font-semibold
-        text-white
-
-        shadow-[#25D366]/30
-
-        transition-all
-        duration-300
-
-        hover:-translate-y-1
-        hover:bg-[#1EBE5D]
-        hover:shadow-md
-        hover:shadow-[#25D366]/40
-w-full sm:w-auto
-        active:scale-95
-      "
+      className="group/cta inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-lime-400 px-6 py-3 text-sm font-bold text-emerald-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-lime-300 hover:shadow-lg hover:shadow-lime-400/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-300 sm:text-base"
     >
-      <FaWhatsapp className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
-      <span>WhatsApp</span>
+      <FaWhatsapp className="text-xl" aria-hidden="true" />
+      WhatsApp
     </a>
   );
 };

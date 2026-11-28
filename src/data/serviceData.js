@@ -28,6 +28,7 @@ export const servicesData = [
     title: "Video Editing & Production",
     // description:
     //   "Robust hosting with scalable resources, SSL certificates, and seamless CI/CD pipeline integration.",
+    path: "video-editing-production",
     features: [
       "Reels & short videos",
       "Promotional & long videos",
@@ -52,6 +53,7 @@ export const servicesData = [
     id: 4,
     icon: RiAdvertisementLine,
     title: "Paid Advertising",
+    path: "paid-advertising",
     // description:
     //   "Professional video editing services to create compelling visual stories that engage your audience and elevate your brand.",
     features: [
