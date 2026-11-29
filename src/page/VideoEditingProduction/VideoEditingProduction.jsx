@@ -234,7 +234,7 @@ const VideoEditingProduction = ({ onClose }) => {
             className="vp-fade-up text-xs font-bold uppercase tracking-[0.3em] text-lime-400"
             style={{ animationDelay: "0.05s" }}
           >
-            Service Catalogue
+            Service Package
           </p>
           <h1
             className="vp-fade-up mt-4 text-4xl font-black leading-[1.3] tracking-normal text-white sm:text-6xl lg:text-7xl"

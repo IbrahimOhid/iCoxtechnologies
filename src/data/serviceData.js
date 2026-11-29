@@ -67,6 +67,7 @@ export const servicesData = [
     id: 5,
     icon: FaCode,
     title: "Website Development",
+    path: "website-design-development",
     // description:
     //   "Build bespoke websites tailored to your brand, optimized for performance, SEO, and user experience.",
     features: [

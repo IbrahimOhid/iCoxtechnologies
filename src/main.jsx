@@ -11,6 +11,7 @@ import FaqSection from "./page/Faq/FaqSection";
 import SocialMediaManagement from "./page/SocialMediaManagement/SocialMediaManagement";
 import VideoEditingProduction from "./page/VideoEditingProduction/VideoEditingProduction";
 import Paid_Advertising from "./page/Paid_Advertising/Paid_Advertising";
+import WebsiteDesignDevelopment from "./page/WebsiteDesignDevelopment/WebsiteDesignDevelopment";
 
 const router = createBrowserRouter([
   {
@@ -42,6 +43,10 @@ const router = createBrowserRouter([
             path: "paid-advertising",
             element: <Paid_Advertising />,
           },
+          {
+            path: "website-design-development",
+            element: <WebsiteDesignDevelopment />,
+          },
         ],
       },
       {
@@ -53,6 +58,10 @@ const router = createBrowserRouter([
       {
         path: "paid-advertising",
         element: <Paid_Advertising />,
+      },
+      {
+        path: "website-design-development",
+        element: <WebsiteDesignDevelopment />,
       },
       {
         path: "work",
