@@ -69,7 +69,9 @@ const Hero = () => {
             <span className="inline-block bg-gradient-to-r from-green-400 via-lime-300 to-lime-400 bg-clip-text text-transparent">
               Digital
             </span>
-            <span className="block">Solutions Partner.</span>
+            <span className="block">
+              Solutions Partner<span className="text-lime-400">.</span>
+            </span>
           </h1>
 
           {/* Description */}

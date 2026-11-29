@@ -8,18 +8,23 @@ import {
   FaBootstrap,
   FaJs,
   FaReact,
-  FaProjectDiagram,
+  FaNodeJs,
   FaDesktop,
   FaLayerGroup,
   FaCode,
   FaLock,
   FaTimes,
 } from "react-icons/fa";
-import { SiTailwindcss, SiExpress, SiMongodb } from "react-icons/si";
+import {
+  SiTailwindcss,
+  SiExpress,
+  SiMongodb,
+  SiMongoose,
+} from "react-icons/si";
 import GrowBrand from "../../components/GrowBrand/GrowBrand";
 import OurClient from "../../components/OurClient/OurClient";
 
-/* ── Content ───────────────────────────────────────────── */
+/*  Content */
 const services = [
   {
     title: "Business & Portfolio Websites",
@@ -68,17 +73,18 @@ const services = [
   },
 ];
 
+// `color` = each technology's official brand color
 const builds = [
   {
     title: "Front-End Websites",
     icon: FaDesktop,
     text: "Fast, responsive and pixel-perfect websites built with core web technologies.",
     tech: [
-      { name: "HTML", icon: FaHtml5 },
-      { name: "CSS", icon: FaCss3Alt },
-      { name: "Bootstrap", icon: FaBootstrap },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
-      { name: "JavaScript", icon: FaJs },
+      { name: "HTML", icon: FaHtml5, color: "#E34F26" },
+      { name: "CSS", icon: FaCss3Alt, color: "#1572B6" },
+      { name: "Bootstrap", icon: FaBootstrap, color: "#7952B3" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+      { name: "JavaScript", icon: FaJs, color: "#F7DF1E" },
     ],
     best: "business sites, portfolios and landing pages.",
     dark: false,
@@ -86,12 +92,13 @@ const builds = [
   {
     title: "Full-Stack Web Applications",
     icon: FaLayerGroup,
-    text: "Dynamic websites with a database, an API and an admin panel, powered by React, Express and MongoDB.",
+    text: "Dynamic websites with a database, an API and an admin panel, powered by React, Node.js, Express and MongoDB.",
     tech: [
-      { name: "React JS", icon: FaReact },
-      { name: "Express JS", icon: SiExpress },
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "Mongoose", icon: FaProjectDiagram },
+      { name: "React JS", icon: FaReact, color: "#61DAFB" },
+      { name: "Node.js", icon: FaNodeJs, color: "#339933" },
+      { name: "Express JS", icon: SiExpress, color: "#000000" },
+      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+      { name: "Mongoose", icon: SiMongoose, color: "#880000" },
     ],
     best: "e-commerce stores, dashboards and custom systems.",
     dark: true,
@@ -125,7 +132,7 @@ const steps = [
   },
 ];
 
-/* ── Small shared pieces ───────────────────────────────── */
+/*  Small shared pieces ─ */
 const SectionTitle = ({ eyebrow, children }) => (
   <div>
     <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-700">
@@ -199,9 +206,7 @@ const WebsiteDesignDevelopment = ({ onClose }) => {
           </button>
         )}
 
-        <div className="mx-auto grid items-center gap-12 pb-10 lg:grid-cols-2">
-         
-
+        <div className="mx-auto flex  flex-col justify-between gap-16  pb-10 ">
           <div>
             <p
               className="smm-fade-up text-xs font-bold uppercase tracking-[0.3em] text-lime-400"
@@ -213,13 +218,13 @@ const WebsiteDesignDevelopment = ({ onClose }) => {
               className="smm-fade-up mt-4 text-4xl font-black leading-[1.3] tracking-normal text-white sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "0.15s" }}
             >
-              Website Design and
+              Website
               <span className="block bg-gradient-to-r from-lime-300 to-lime-400 bg-clip-text text-transparent">
-                Development
+                Design <span className="text-white">&</span> Development
               </span>
             </h1>
             <p
-              className="smm-fade-up mt-6 max-w-xl text-base leading-8 text-white/80 sm:text-lg"
+              className="wd-fade-up mt-6 max-w-xl text-base leading-8 text-white/80 sm:text-lg"
               style={{ animationDelay: "0.25s" }}
             >
               From the first sketch to the final launch, we design and build
@@ -229,7 +234,7 @@ const WebsiteDesignDevelopment = ({ onClose }) => {
           </div>
 
           {/* Browser mock-up */}
-          <div
+          {/* <div
             aria-hidden="true"
             className="wd-float relative mx-auto hidden w-full max-w-md lg:block"
           >
@@ -269,7 +274,7 @@ const WebsiteDesignDevelopment = ({ onClose }) => {
             <span className="absolute -bottom-5 -left-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-emerald-950 shadow-lg">
               <FaLock className="text-emerald-600" /> https · SSL
             </span>
-          </div>
+          </div> */}
         </div>
       </header>
 
@@ -281,41 +286,44 @@ const WebsiteDesignDevelopment = ({ onClose }) => {
           </SectionTitle>
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {services.map(({ title, bn, icon: Icon, badge, text, items }) => (
+            {services.map(({ title, icon: Icon, badge, text, items }) => (
               <div
                 key={title}
-                className="group relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-lime-400/60 hover:shadow-[0_28px_50px_-24px_rgba(6,78,59,0.45)] motion-reduce:transition-none sm:p-8"
+                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-emerald-900/10 bg-white p-6 shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-lime-400/60 hover:shadow-[0_28px_50px_-24px_rgba(6,78,59,0.45)] motion-reduce:transition-none sm:p-8"
               >
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-1.5 bg-lime-400"
                 />
+
+                {/* Icon + title (+ badge) */}
                 <div className="flex items-center gap-4">
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-950 text-2xl text-lime-300 transition-all duration-500 group-hover:-rotate-6 group-hover:scale-105">
                     <Icon aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-xl font-bold text-emerald-950">
+                    <h3 className="text-xl font-bold leading-snug text-emerald-950">
                       {title}
                     </h3>
-                    <p className="mt-0.5 text-sm font-semibold text-emerald-700">
-                      {bn}
-                    </p>
                   </div>
                 </div>
+
                 {badge && (
-                  <span className="mt-4 inline-block rounded-full bg-lime-400 px-3 py-1 text-xs font-bold text-emerald-950">
+                  <span className="mt-4 inline-block w-fit rounded-full bg-lime-400 px-3 py-1 text-xs font-bold text-emerald-950">
                     {badge}
                   </span>
                 )}
-                <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
+
+                {/* min-h keeps the bullet lists starting at the same height in each row */}
+                <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base md:min-h-[3.5rem]">
                   {text}
                 </p>
+
                 <ul className="mt-4 space-y-2.5">
                   {items.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-sm text-slate-700 sm:text-base"
+                      className="flex items-start gap-3 text-sm leading-6 text-slate-700 sm:text-base"
                     >
                       <Bullet />
                       {item}
@@ -337,7 +345,7 @@ const WebsiteDesignDevelopment = ({ onClose }) => {
             {builds.map(({ title, icon: Icon, text, tech, best, dark }) => (
               <div
                 key={title}
-                className={`group relative overflow-hidden rounded-3xl p-6 transition-all duration-500 hover:-translate-y-1.5 motion-reduce:transition-none sm:p-8 ${
+                className={`group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 transition-all duration-500 hover:-translate-y-1.5 motion-reduce:transition-none sm:p-8 ${
                   dark
                     ? "bg-emerald-950 text-white ring-1 ring-lime-400/20"
                     : "border border-lime-200 bg-lime-50 hover:shadow-[0_28px_50px_-24px_rgba(6,78,59,0.35)]"
@@ -369,35 +377,30 @@ const WebsiteDesignDevelopment = ({ onClose }) => {
                   </span>
                 </div>
 
+                {/* flex-1 pushes the tiles and "Best for" to the bottom, so both cards line up */}
                 <p
-                  className={`relative mt-4 text-sm leading-7 sm:text-base ${
+                  className={`relative mt-4 flex-1 text-sm leading-7 sm:text-base ${
                     dark ? "text-white/75" : "text-slate-600"
                   }`}
                 >
                   {text}
                 </p>
 
+                {/* White tiles in both cards so the official brand colors show clearly */}
                 <ul className="relative mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {tech.map(({ name, icon: TechIcon }) => (
+                  {tech.map(({ name, icon: TechIcon, color }) => (
                     <li
                       key={name}
-                      className={`flex flex-col items-center gap-2 rounded-2xl border p-4 text-center transition-all duration-300 hover:-translate-y-1 ${
-                        dark
-                          ? "border-white/10 bg-white/5 hover:border-lime-400/60 hover:bg-white/10"
-                          : "border-emerald-900/10 bg-white shadow-sm hover:border-lime-400"
-                      }`}
+                      className="group/tile flex min-h-[7rem] flex-col items-center justify-start gap-3 rounded-2xl border border-emerald-900/10 bg-white px-3 py-4 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-lime-400 hover:shadow-lg"
                     >
-                      <TechIcon
-                        className={`text-3xl ${
-                          dark ? "text-lime-300" : "text-emerald-700"
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span
-                        className={`text-sm font-semibold ${
-                          dark ? "text-white" : "text-emerald-950"
-                        }`}
-                      >
+                      <span className="flex h-10 items-center justify-center">
+                        <TechIcon
+                          className="text-4xl transition-transform duration-300 group-hover/tile:scale-110"
+                          style={{ color }}
+                          aria-hidden="true"
+                        />
+                      </span>
+                      <span className="text-sm font-semibold leading-tight text-emerald-950">
                         {name}
                       </span>
                     </li>

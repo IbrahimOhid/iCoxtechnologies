@@ -22,7 +22,7 @@ export const navbarData = [
   },
   {
     id: 3,
-    name: "Work",
+    name: "Projects",
     path: "/work",
     icon: FaInfoCircle,
   },

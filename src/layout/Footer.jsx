@@ -9,6 +9,9 @@ import {
 import { MdPhone, MdEmail, MdLocationOn, MdArrowOutward } from "react-icons/md";
 import AllWorkButton from "../components/Button/AllWorkButton";
 
+const mapUrl = (query) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+
 const Footer = () => {
   const scrollTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -57,9 +60,29 @@ const Footer = () => {
     },
     {
       icon: MdLocationOn,
-      label: "Location",
-      value: "Islamabad, Eidgaon, Cox's Bazar",
-      href: "https://www.google.com/maps/search/?api=1&query=Eidgaon%2C+Cox%27s+Bazar",
+      label: "Cox's Bazar Office",
+      value: [
+        "RK Mension, 5th Floor",
+        "Koborstanroad, Taraboniar Chara,",
+        "Cox's Bazar 4700",
+      ],
+      href: mapUrl(
+        "RK Mension, 5th Floor Koborstanroad, Taraboniar Chara, Cox's Bazar 4700",
+      ),
+      external: true,
+    },
+    {
+      icon: MdLocationOn,
+      label: "Eidgaon Office",
+      value: [
+        "Epon Plaza (Ground Floor)",
+        "(Near Dutch-Bangla Bank ATM Booth)",
+        "Eidgaon Bus Station, Eidgaon, Cox's Bazar 4702",
+      ],
+      href: mapUrl(
+        "Epon Plaza, Near Dutch-Bangla Bank ATM Booth, Eidgaon Bus Station, Eidgaon, Cox's Bazar 4702",
+      ),
+      external: true,
     },
   ];
 
@@ -206,32 +229,38 @@ const Footer = () => {
             </p>
 
             <ul className="space-y-5">
-              {contactInfo.map(({ icon: Icon, label, value, href }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target={label === "Location" ? "_blank" : undefined}
-                    rel={
-                      label === "Location" ? "noopener noreferrer" : undefined
-                    }
-                    className="group flex items-start gap-3"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-green-400 to-lime-400 text-xl text-emerald-950 shadow-md shadow-lime-400/20 transition-all duration-300 group-hover:-rotate-6 group-hover:scale-105">
-                      <Icon />
-                    </span>
-
-                    <span className="min-w-0 pt-0.5">
-                      <span className="block text-xs font-medium text-white/55">
-                        {label}
+              {contactInfo.map(
+                ({ icon: Icon, label, value, href, external }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                      className="group flex items-start gap-3"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-green-400 to-lime-400 text-xl text-emerald-950 shadow-md shadow-lime-400/20 transition-all duration-300 group-hover:-rotate-6 group-hover:scale-105">
+                        <Icon />
                       </span>
 
-                      <span className="mt-1 block break-words text-sm font-medium leading-5 text-white transition-colors duration-300 group-hover:text-lime-300">
-                        {value}
+                      <span className="min-w-0 pt-0.5">
+                        <span className="block text-xs font-medium text-white/55">
+                          {label}
+                        </span>
+
+                        <span className="mt-1 block break-words text-sm font-medium leading-5 text-white transition-colors duration-300 group-hover:text-lime-300">
+                          {(Array.isArray(value) ? value : [value]).map(
+                            (line) => (
+                              <span key={line} className="block">
+                                {line}
+                              </span>
+                            ),
+                          )}
+                        </span>
                       </span>
-                    </span>
-                  </a>
-                </li>
-              ))}
+                    </a>
+                  </li>
+                ),
+              )}
             </ul>
           </div>
         </div>
