@@ -194,7 +194,7 @@ const OurQualityWork = () => {
                   className="ourwork-rise group relative flex h-full min-w-0 flex-col rounded-3xl border border-emerald-900/10 bg-white p-2 shadow-sm transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-lime-400/60 hover:shadow-[0_28px_50px_-24px_rgba(6,78,59,0.5)] motion-reduce:transition-none"
                 >
                   {/* IMAGE */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-slate-100">
+                  <div className="relative aspect-[6/3] w-full overflow-hidden rounded-[20px] bg-slate-100">
                     <img
                       src={project.image}
                       alt={project.title}

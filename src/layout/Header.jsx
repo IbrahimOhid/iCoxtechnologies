@@ -99,11 +99,11 @@ const Header = () => {
                     >
                       {item.icon && <item.icon className="text-lg" />}
                       <span>{item.name}</span>
-                      {item.badge && (
+                      {/* {item.badge && (
                         <span className="ml-1 rounded-full bg-red-500 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm shadow-red-500/30">
                           {item.badge}
                         </span>
-                      )}
+                      )} */}
                     </NavLink>
                   )}
                 </li>
