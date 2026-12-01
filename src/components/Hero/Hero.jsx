@@ -22,7 +22,7 @@ const nodes = services.map((service, i) => {
 
 const Hero = () => {
   return (
-    <section className="morph relative isolate overflow-hidden">
+    <section id="hero" className="morph relative isolate overflow-hidden">
       {/* Light animations (all disabled for users who prefer reduced motion) */}
       <style>{`
         @keyframes hero-fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }

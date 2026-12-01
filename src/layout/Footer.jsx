@@ -1,4 +1,5 @@
 import { SlArrowUp } from "react-icons/sl";
+import { Link, NavLink } from "react-router-dom";
 import {
   FaFacebookF,
   FaInstagram,
@@ -17,32 +18,56 @@ const Footer = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // Jump to the top right away after clicking a footer link (the new page would
+  // otherwise open at the same scroll position as the footer).
+  const goTop = () => {
+    window.scrollTo({ top: 0, left: 0 });
+  };
+
   const socialLinks = [
     {
       name: "Facebook",
       icon: FaFacebookF,
       href: "https://www.facebook.com/iCoxtechnologies",
-      target: "_blank",
     },
-    { name: "Instagram", icon: FaInstagram, href: "#" },
-    { name: "LinkedIn", icon: FaLinkedinIn, href: "#" },
-    { name: "X", icon: FaXTwitter, href: "#" },
-    { name: "YouTube", icon: FaYoutube, href: "#" },
+    {
+      name: "Instagram",
+      icon: FaInstagram,
+      href: "https://www.facebook.com/iCoxtechnologies",
+    },
+    {
+      name: "LinkedIn",
+      icon: FaLinkedinIn,
+      href: "https://www.linkedin.com/in/mohammadibrahim/",
+    },
+    {
+      name: "X",
+      icon: FaXTwitter,
+      href: "https://www.facebook.com/iCoxtechnologies",
+    },
+    {
+      name: "YouTube",
+      icon: FaYoutube,
+      href: "https://www.youtube.com/IBRAHIMOHID",
+    },
   ];
 
+  // Paths must match the routes in main.jsx ("/", "/service", "/work", "/contact").
   const quickLinks = [
-    { name: "About Us", href: "#aboutUs" },
-    { name: "Our Services", href: "#services" },
-    { name: "Our Projects", href: "#project" },
-    { name: "Contact Us", href: "#contact" },
+    { name: "About Us", path: "/#aboutUs", end: true },
+    { name: "Our Services", path: "/service" },
+    { name: "Our Projects", path: "/work" },
+    { name: "Contact Us", path: "/contact" },
   ];
 
+  // Point each service to its own page when you have one,
+  // e.g. { name: "Web Development", path: "/service/website-design-development" }
   const services = [
-    "Web Development",
-    "Digital Marketing",
-    "UI/UX Design",
-    "Graphic Design",
-    "SEO Optimization",
+    { name: "Web Development", path: "/service" },
+    { name: "Digital Marketing", path: "/service" },
+    { name: "UI/UX Design", path: "/service" },
+    { name: "Graphic Design", path: "/service" },
+    { name: "SEO Optimization", path: "/service" },
   ];
 
   const contactInfo = [
@@ -86,8 +111,9 @@ const Footer = () => {
     },
   ];
 
-  const linkClass =
-    "group flex w-fit items-center gap-2.5 text-sm text-white/70 transition-all duration-300 hover:translate-x-1 hover:text-lime-300";
+  // The text color is added separately (active / inactive) so the classes never conflict.
+  const linkBase =
+    "group flex w-fit items-center gap-2.5 text-sm transition-all duration-300 hover:translate-x-1 hover:text-lime-300";
 
   const headingClass =
     "mb-6 text-sm font-bold uppercase tracking-[0.12em] text-white";
@@ -129,14 +155,18 @@ const Footer = () => {
           />
 
           <div className="max-w-xl">
-            <a href="/" className="inline-flex items-center gap-3">
+            <Link
+              to="/"
+              onClick={goTop}
+              className="inline-flex items-center gap-3"
+            >
               <span className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
                 iCox{" "}
                 <span className="bg-gradient-to-r from-green-400 via-lime-300 to-lime-400 bg-clip-text text-transparent">
                   Technologies
                 </span>
               </span>
-            </a>
+            </Link>
 
             <p className="mt-4 max-w-lg text-sm leading-7 text-white/70 sm:text-base">
               We transform ideas into impactful digital experiences through
@@ -164,12 +194,13 @@ const Footer = () => {
 
             {/* Social Media */}
             <div className="mt-6 flex flex-wrap gap-2.5">
-              {socialLinks.map(({ name, icon: Icon, href, target }) => (
+              {socialLinks.map(({ name, icon: Icon, href }) => (
                 <a
                   key={name}
                   href={href}
                   aria-label={name}
-                  target={target}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white/80 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-gradient-to-br hover:from-green-400 hover:to-lime-400 hover:text-emerald-950 hover:shadow-lg hover:shadow-lime-400/25"
                 >
                   <Icon className="text-base" />
@@ -186,12 +217,19 @@ const Footer = () => {
             </h3>
 
             <ul className="space-y-4">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <a href={link.href} className={linkClass}>
+              {quickLinks.map(({ name, path, end }) => (
+                <li key={name}>
+                  <NavLink
+                    to={path}
+                    end={end}
+                    onClick={goTop}
+                    className={({ isActive }) =>
+                      `${linkBase} ${isActive ? "text-lime-300" : "text-white/70"}`
+                    }
+                  >
                     <span className="h-1.5 w-1.5 rounded-full bg-lime-400 transition-all duration-300 group-hover:w-3" />
-                    {link.name}
-                  </a>
+                    {name}
+                  </NavLink>
                 </li>
               ))}
             </ul>
@@ -205,12 +243,16 @@ const Footer = () => {
             </h3>
 
             <ul className="space-y-4">
-              {services.map((service) => (
-                <li key={service}>
-                  <a href="#services" className={linkClass}>
-                    <span>{service}</span>
+              {services.map(({ name, path }) => (
+                <li key={name}>
+                  <Link
+                    to={path}
+                    onClick={goTop}
+                    className={`${linkBase} text-white/70`}
+                  >
+                    <span>{name}</span>
                     <MdArrowOutward className="text-base text-lime-300 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

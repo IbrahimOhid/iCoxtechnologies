@@ -34,7 +34,7 @@ export const projectsData = [
     link: "https://safeseabd.com/",
   },
   {
-    id: 54,
+    id: 5,
     title: "Barakha Shop",
     category: "Websites",
     image: "/project_img/Baraka-Bazar.webp",
@@ -50,7 +50,7 @@ export const projectsData = [
     link: "https://www.facebook.com/neurosensehospitaleidgah",
   },
   {
-    id: 6,
+    id: 7,
     title: "Sneaker Haven BD",
     category: "Social Media Management",
     image: "/project_img/SneakerHavenBD.webp",
@@ -58,12 +58,24 @@ export const projectsData = [
   },
 
   {
-    id: 6,
-    title: "University Admission Portal",
-    category: "Facebook Page Setup",
-    image:
-      "https://images.unsplash.com/photo-1523050854058-8df90110c7f1?w=600&h=400&fit=crop",
-    description: "",
-    link: "",
+    id: 8,
+    title: "NeuroSense General Hospital",
+    category: "Video Editing & Production",
+    image: "/project_img/neurosensehospital.webp",
+    link: "https://www.facebook.com/neurosensehospitaleidgah",
+  },
+  {
+    id: 9,
+    title: "Sahin No Sekai",
+    category: "Brand Creative Solution",
+    image: "/project_img/sahin.webp",
+    link: "https://www.facebook.com/SahinNoSekai",
+  },
+  {
+    id: 10,
+    title: "STN NEWS",
+    category: "Paid Advertising",
+    image: "/project_img/stn.webp",
+    link: "https://www.facebook.com/profile.php?id=61596748282770",
   },
 ];

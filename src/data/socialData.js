@@ -54,7 +54,7 @@ export const socialLinks = [
     id: 6,
     name: "YouTube",
     icon: FaYoutube,
-    url: "https://www.youtube.com/@yourchannel",
+    url: "https://www.youtube.com/IBRAHIMOHID",
     color: "#FF0000",
     target: "_blank",
   },
