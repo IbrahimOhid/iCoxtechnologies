@@ -39,9 +39,10 @@ export const servicesData = [
   {
     id: 3,
     icon: FaPaintBrush,
-    title: "Brand Creative Solution ",
+    title: "Brand Creative Solution",
     // description:
     //   "Professional graphic design services to create stunning visuals that elevate your brand identity and captivate your audience.",
+    path: "brand-creative-solution",
     features: [
       "Logo & brand identity",
       "Business card, pad & flyer",

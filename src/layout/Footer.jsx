@@ -63,11 +63,14 @@ const Footer = () => {
   // Point each service to its own page when you have one,
   // e.g. { name: "Web Development", path: "/service/website-design-development" }
   const services = [
-    { name: "Web Development", path: "/service" },
-    { name: "Digital Marketing", path: "/service" },
-    { name: "UI/UX Design", path: "/service" },
-    { name: "Graphic Design", path: "/service" },
-    { name: "SEO Optimization", path: "/service" },
+    { name: "Social Media Management", path: "/social-media-management" },
+    { name: "Video Editing & Production", path: "/video-editing-production" },
+    { name: "Brand Creative Solution", path: "/paid-advertising" },
+    { name: "Paid Advertising", path: "/paid-advertising" },
+    {
+      name: "Website Design & Development",
+      path: "/website-design-development",
+    },
   ];
 
   const contactInfo = [
